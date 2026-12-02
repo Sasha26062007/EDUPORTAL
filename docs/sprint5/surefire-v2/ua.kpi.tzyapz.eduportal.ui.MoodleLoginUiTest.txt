@@ -1,0 +1,4 @@
+-------------------------------------------------------------------------------
+Test set: ua.kpi.tzyapz.eduportal.ui.MoodleLoginUiTest
+-------------------------------------------------------------------------------
+Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 9.306 s -- in ua.kpi.tzyapz.eduportal.ui.MoodleLoginUiTest

@@ -1,0 +1,28 @@
+-------------------------------------------------------------------------------
+Test set: ua.kpi.tzyapz.eduportal.GradeCalculatorTest
+-------------------------------------------------------------------------------
+Tests run: 24, Failures: 2, Errors: 0, Skipped: 0, Time elapsed: 0.043 s <<< FAILURE! -- in ua.kpi.tzyapz.eduportal.GradeCalculatorTest
+ua.kpi.tzyapz.eduportal.GradeCalculatorTest.ectsLetterAtBoundary95MustBeA -- Time elapsed: 0.002 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: BL-20: поріг літери A становить >= 95.0 включно ==> expected: <A> but was: <B>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertEquals.failNotEqual(AssertEquals.java:197)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:182)
+	at org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:1156)
+	at ua.kpi.tzyapz.eduportal.GradeCalculatorTest.ectsLetterAtBoundary95MustBeA(GradeCalculatorTest.java:137)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+
+ua.kpi.tzyapz.eduportal.GradeCalculatorTest.latePenaltyTwoDaysLinearDiscountMustBeEighty -- Time elapsed: 0.001 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: BL-30 вимагає -10% за кожен день (лінійно), очікується 80.00 ==> expected: <80.0> but was: <81.0>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertEquals.failNotEqual(AssertEquals.java:197)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:86)
+	at org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:1024)
+	at ua.kpi.tzyapz.eduportal.GradeCalculatorTest.latePenaltyTwoDaysLinearDiscountMustBeEighty(GradeCalculatorTest.java:180)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+

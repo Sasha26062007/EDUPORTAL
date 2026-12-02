@@ -1,0 +1,28 @@
+-------------------------------------------------------------------------------
+Test set: ua.kpi.tzyapz.eduportal.EnrollmentValidatorTest
+-------------------------------------------------------------------------------
+Tests run: 32, Failures: 2, Errors: 0, Skipped: 0, Time elapsed: 0.182 s <<< FAILURE! -- in ua.kpi.tzyapz.eduportal.EnrollmentValidatorTest
+ua.kpi.tzyapz.eduportal.EnrollmentValidatorTest.hasCapacityWhenCourseIsFullMustReturnFalse -- Time elapsed: 0.030 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: BL-70: якщо enrolled == capacity, вільних місць немає, очікується false ==> expected: <false> but was: <true>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertFalse.failNotFalse(AssertFalse.java:63)
+	at org.junit.jupiter.api.AssertFalse.assertFalse(AssertFalse.java:36)
+	at org.junit.jupiter.api.Assertions.assertFalse(Assertions.java:239)
+	at ua.kpi.tzyapz.eduportal.EnrollmentValidatorTest.hasCapacityWhenCourseIsFullMustReturnFalse(EnrollmentValidatorTest.java:170)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+
+ua.kpi.tzyapz.eduportal.EnrollmentValidatorTest.withinPeriodDayAfterEndMustReturnFalse -- Time elapsed: 0.002 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: BL-70 вимагає блокування зарахування після завершення періоду enrolEnd ==> expected: <false> but was: <true>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertFalse.failNotFalse(AssertFalse.java:63)
+	at org.junit.jupiter.api.AssertFalse.assertFalse(AssertFalse.java:36)
+	at org.junit.jupiter.api.Assertions.assertFalse(Assertions.java:239)
+	at ua.kpi.tzyapz.eduportal.EnrollmentValidatorTest.withinPeriodDayAfterEndMustReturnFalse(EnrollmentValidatorTest.java:129)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+

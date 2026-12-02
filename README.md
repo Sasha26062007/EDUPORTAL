@@ -1,122 +1,65 @@
-# Навчальна платформа «ЕдуПортал» (LMS)
+# LMS «ЕдуПортал» (Команда F — `EduGuard`)
 
-**Дисципліна:** Технології забезпечення якості програмних засобів (ТЗЯПЗ)  
-**Продукт:** «ЕдуПортал» (система дистанційного навчання, LMS, Продукт №6)  
-**Команда:** EduGuard (Команда F, група ФБ-44)  
-
----
-
-### Склад команди та розподіл ролей за спринтами (5 осіб)
-
-| Учасник команди | Псевдонім | Роль у Спринті 1 | Роль у Спринті 2 | Роль у Спринті 3 | Роль у Спринті 4 |
-|:---|:---|:---|:---|:---|:---|
-| **Олександр Панайотов** | `5ani0chek` (Sasha26062007) | Інженер з тестування (ІТ) | **Керівник тестування (Test Lead)** | **Скрам-майстер / Рецензент (Scrum Master)** | **Аудитор-опонент (Quality Auditor / Opponent)** |
-| **Володимир Костенко** | `Vov4ik` (`vov4ik-qa`) | Тест-аналітик (ТА) | **Інженер з тестування (Test Engineer)** | **Тест-аналітик (Test Analyst)** | **Керівник тестування (Test Lead)** |
-| **Денис Бучинський** | `Denchik` | Керівник тестування + Скрам-майстер (КТ+СМ) | **Тест-аналітик (Test Analyst)** | **Керівник тестування (Test Lead)** | **Скрам-майстер / Рецензент (Scrum Master / Reviewer)** |
-| **Олександр Пархоменко** | `Parkhomenko0` | *(приєднався зі Спринту 2)* | **Аудитор-опонент (Quality Auditor / Opponent)** | **Інженер з тестування (Test Engineer)** | **Тест-аналітик (Test Analyst)** |
-| **Олександр Кираківський** | `Kyrakivskyi0` | *(приєднався зі Спринту 2)* | **Скрам-майстер / Рецензент (Scrum Master / Reviewer)** | **Аудитор-опонент (Quality Auditor)** | **Інженер з тестування / SDET (SDET / Test Engineer)** |
+Навчальний проєкт із дисципліни **«Технології забезпечення якості програмних засобів» (ТЗЯПЗ)**, група ФБ-44.  
+**Поточний етап:** [Спринт 5 — Регресія і фінальний звіт про якість (`v1 → v2`)](docs/sprint5/README.md) · **Вердикт релізу `eduportal:2.0.0`:** **`NO-GO`**
 
 ---
 
-## ⚡ Швидкий старт та інструкції викладачу (§8, DoD п.1, п.2)
+## Зведена архітектура тестованої системи
 
-### 1. Вимоги до тестового середовища
-- **ОС:** Windows 10/11, Linux або macOS.
-- **Java:** JDK 17 або вище (рекомендовано Eclipse Temurin OpenJDK 17). Змінна `JAVA_HOME` має вказувати на JDK 17.
-- **Maven:** Apache Maven 3.9.0 або новіший.
-- **Браузер:** Google Chrome 125+ (для UI-сценаріїв Selenium WebDriver, драйвер управляється автоматично).
-
-### 2. Команди запуску автотестів
-- **Швидкий запуск юніт-тестів бізнес-логіки (DoD п.2):**
-  ```bash
-  mvn test
-  ```
-  *(Властивість `<excludedGroups>ui</excludedGroups>` автоматично виключає браузерні тести: запускаються 64 модульні тести, з яких рівно 6 падають через закладені дефекти модуля v1: MOD-BUG-001..006).*
-
-- **Повний запуск комплексу разом із UI-тестами WebDriver:**
-  ```bash
-  mvn test -DexcludedGroups=none
-  ```
-  *(Виконує 75 тестів: 64 модульні + 11 сценаріїв Selenium WebDriver у реальному браузері. Усі 11 UI-тестів мають статус **PASSED (100% Green)**).*
-
-- **Запуск конкретного тестового класу:**
-  ```bash
-  mvn test -Dtest=GradeCalculatorTest
-  mvn test -Dtest=MoodleLoginUiTest -DexcludedGroups=none
-  ```
+| Контур | Об'єкт тестування | Версія / Адреса | Результат у Спринті 5 |
+|---|---|---|---|
+| **Web UI (Moodle LMS)** | Демо-система LMS «ЕдуПортал» | `https://sandbox.moodledemo.net` (Sandbox 5.3) | `TC-01..30`: **19 Passed, 9 Failed, 2 Blocked** (`#3` закрито, `#1,#2,#4–#10` Open) |
+| **Бізнес-логіка (Java 17)** | Пакет `ua.kpi.tzyapz.eduportal` (`GradeCalculator`, `QuizScorer`, `EnrollmentValidator`) | `ua.kpi.tzyapz:eduportal:2.0.0` (`v2`) | **37 методів (64 прогони):** `34/37 Passed` (`61/64` прогони), `3 Failed` (`#12, #13, #17`) |
+| **UI-автоматизація** | 4 класи Selenium WebDriver (`@Tag("ui")`) + 7 Page Objects | JDK 17, Selenium `4.27.0`, Chrome | **11 / 11 Passed (100%)** |
 
 ---
 
-## 📑 Загальнокомандна документація
-- **[Статут команди (docs/team/charter.md)](docs/team/charter.md)** — регламенти Scrum, правило «двох аудиторів», Definition of Done та матриця ротації.
+## Ротація ролей команди по всіх 5 спринтах
+
+| Учасник (GitHub) | Спринт 1 | Спринт 2 | Спринт 3 | Спринт 4 | Спринт 5 *(фінал)* |
+|---|---|---|---|---|---|
+| **Олександр Панайотов** (`5ani0chek`) | ІТ / Вимоги | Test Lead | Скрам-майстер / Рецензент | Аудитор-опонент | **Тест-аналітик (Test Analyst)** |
+| **Олександр Пархоменко** (`Parkhomenko0`) | — | Аудитор-опонент | Інженер з тестування | Тест-аналітик | **Керівник тестування (Test Lead)** |
+| **Денис Бучинський** (`Denchik`) | Лід + SM | Тест-аналітик | Керівник тестування | Скрам-майстер / Рецензент | **Інженер з тестування / SDET** |
+| **Володимир Костенко** (`Vov4ik`) | Тест-аналітик | Інженер з тестування | Тест-аналітик | Керівник тестування | **Аудитор-опонент** |
+| **Олександр Кираківський** (`Kyrakivskyi0`) | — | Скрам-майстер / Рецензент | Аудитор-опонент | Автоматизатор (SDET) | **Скрам-майстер / Рецензент** |
 
 ---
 
-## 🚀 Спринт 4: «Автоматизація тестування: JUnit 5 та Selenium WebDriver» (Поточний реліз)
+## Навігація по спринтах
 
-**Інкремент якості v4:** Повний автоматизований тестовий комплекс для перевірки бізнес-логіки та веб-інтерфейсу навчальної платформи «ЕдуПортал».
-
-### 📊 Презентація до захисту Спринту 4:
-- **[Презентація PowerPoint (docs/sprint4/EDUPORTAL_Sprint4_Presentation.pptx)](docs/sprint4/EDUPORTAL_Sprint4_Presentation.pptx)** — повний 11-слайдовий звіт команди до захисту з архітектурою POM, пірамідою тестів, аналізом закладених дефектів та нотатками доповідачів.
-
-### 📌 Основні артефакти Спринту 4:
-1. **[Підсумковий звіт Керівника тестування (docs/sprint4/README.md)](docs/sprint4/README.md)** — паспорт ролі, зведена статистика виконання нормативів, структура проєкту та інструкції запуску.
-2. **[Акт аудиту якості автотестів (docs/sprint4/audit.md)](docs/sprint4/audit.md)** — незалежний сліпий аудит закладених дефектів, відтворюваності та дотримання правила *No Assert Tampering* (автор: Олександр Панайотов).
-3. **[Матриця покриття вимог BL-10..BL-80 (docs/sprint4/coverage-matrix.md)](docs/sprint4/coverage-matrix.md)** та **[Рецензія матриці (docs/sprint4/coverage-matrix-review.md)](docs/sprint4/coverage-matrix-review.md)** — 37 тест-методів (64 прогони).
-4. **[Специфікація автоматизованих сценаріїв UI (docs/sprint4/ui-scenarios.md)](docs/sprint4/ui-scenarios.md)** — опис 11 сценаріїв Selenium WebDriver з локаторами, діями та перевірками до кейсів Спринту 3.
-5. **[Протокол фактичного запуску Surefire (docs/sprint4/surefire-summary.md)](docs/sprint4/surefire-summary.md)** — точний вивід Maven Surefire для модульних та UI-прогонів.
-6. **[Реєстр дефектів модуля (docs/sprint4/module-defects.md)](docs/sprint4/module-defects.md)** — закладені дефекти `MOD-BUG-001`–`MOD-BUG-006` у GitHub Issues [#11–#16](https://github.com/Sasha26062007/EDUPORTAL/issues) з міткою `module`.
-7. **[Звіт SDET про реалізацію автотестів (docs/sprint4/sdet-report.md)](docs/sprint4/sdet-report.md)** та **[Чек-лист DoD верифікації (docs/sprint4/dod-verification-sdet.md)](docs/sprint4/dod-verification-sdet.md)**.
-8. **[Протокол Code Review тестів (docs/sprint4/code-review-protocol.md)](docs/sprint4/code-review-protocol.md)** — проходження 8 обов'язкових критеріїв якості коду.
-9. **[Дошка задач Спринту 4 (docs/sprint4/task-board.md)](docs/sprint4/task-board.md)** — розподіл та статус 28 інженерних задач.
-10. **[Сценарій живого Демо (docs/sprint4/demo-scenario.md)](docs/sprint4/demo-scenario.md)** та **[Підготовка до бліц-опитування (docs/sprint4/blitz-prep-sprint4.md)](docs/sprint4/blitz-prep-sprint4.md)**.
-11. **[Протокол ретроспективи Спринту 4 (docs/sprint4/retro.md)](docs/sprint4/retro.md)** — аналіз Start / Stop / Continue.
-
-### 💻 Автоматизований тестовий код:
-- **Модульні тести (JUnit 5):** [`src/test/java/ua/kpi/tzyapz/eduportal/`](src/test/java/ua/kpi/tzyapz/eduportal/) — `EnrollmentValidatorTest` (17 методів), `GradeCalculatorTest` (12 методів), `QuizScorerTest` (8 методів). 64 запуски, 6 обґрунтованих падінь на дефектах v1 за правилом *No Assert Tampering*.
-- **UI тести (Selenium WebDriver 4 + Page Object Model):** [`src/test/java/ua/kpi/tzyapz/eduportal/ui/`](src/test/java/ua/kpi/tzyapz/eduportal/ui/) — `MoodleLoginUiTest` (3), `MoodleCourseEnrollmentUiTest` (3), `MoodleAssignmentUiTest` (3), `MoodleGradebookUiTest` (2). Усі 11 сценаріїв 100% Green.
-- **Selenium IDE:** [`selenium-ide/eduportal.side`](selenium-ide/eduportal.side) та експортовані чернетки у [`selenium-ide/export/`](selenium-ide/export/).
+- **Спринт 1 (Старт і концепція продукту):** [docs/sprint1/product.md](docs/sprint1/product.md) · [docs/sprint1/tasks.md](docs/sprint1/tasks.md) · [docs/team/charter.md](docs/team/charter.md)
+- **Спринт 2 (Інспекція вимог і планування):** [docs/sprint2/SRS-1.1.md](docs/sprint2/SRS-1.1.md) *(40 вимог, DEF-01..24)* · [docs/sprint2/test-plan.md](docs/sprint2/test-plan.md) · [docs/sprint2/README.md](docs/sprint2/README.md)
+- **Спринт 3 (Ручне функціональне тестування):** [docs/sprint3/test-cases.md](docs/sprint3/test-cases.md) *(TC-01..TC-30)* · [docs/sprint3/bug-reports.md](docs/sprint3/bug-reports.md) *(BUG-001..010)* · [docs/sprint3/README.md](docs/sprint3/README.md)
+- **Спринт 4 (Автоматизація JUnit 5 + Selenium):** [docs/sprint4/README.md](docs/sprint4/README.md) · [docs/sprint4/automation-plan.md](docs/sprint4/automation-plan.md) · [docs/sprint4/surefire-summary.md](docs/sprint4/surefire-summary.md)
+- **Спринт 5 (Регресія `v2`, аудит та звіт):**
+  - Головний хаб спринту: [docs/sprint5/README.md](docs/sprint5/README.md)
+  - Підсумковий звіт якості: [quality-report.pdf](docs/sprint5/quality-report.pdf) · [quality-report.docx](docs/sprint5/quality-report.docx) · [quality-report.md](docs/sprint5/quality-report.md)
+  - Презентація для захисту: [presentation.pdf](docs/sprint5/presentation.pdf) · [presentation.pptx](docs/sprint5/presentation.pptx)
+  - Матриця простежуваності і метрики: [traceability-matrix.xlsx](docs/sprint5/traceability-matrix.xlsx) · [traceability-matrix.md](docs/sprint5/traceability-matrix.md)
+  - Журнал регресії та дефекти: [regression-log.xlsx](docs/sprint5/regression-log.xlsx) · [defects-regression.md](docs/sprint5/defects-regression.md) · [auditor-opinion.md](docs/sprint5/auditor-opinion.md)
 
 ---
 
-## 📦 Спринт 3: «Тест-кейси та дефекти» (Архів інкременту)
+## Ключові метрики Спринту 5 (`v2`)
 
-**Досьє якості v3:** 30 тест-кейсів, 10 звітів про дефекти (GitHub Issues `#1`–`#10`), повний журнал прогону, сліпий аудит і підписаний DoD.
-
-### 📌 Основні артефакти Спринту 3:
-1. **[Досьє якості v3 (docs/sprint3/README.md)](docs/sprint3/README.md)** — зведені метрики, покриття SRS 1.1, обмеження та DoD.
-2. **[Комплект тест-кейсів (docs/sprint3/test-cases.xlsx)](docs/sprint3/test-cases.xlsx)** — 30 кейсів, аркуші `Test cases`, `Coverage`, `Review`.
-3. **[Журнал прогону (docs/sprint3/execution-log.xlsx)](docs/sprint3/execution-log.xlsx)** — `Run 1` (30 рядків) та `Environment`.
-4. **[Звіти про дефекти (docs/sprint3/bug-reports.md)](docs/sprint3/bug-reports.md)** — `BUG-001..BUG-010` із вкладеннями в [attachments](docs/sprint3/attachments).
-5. **[Акт сліпого аудиту (docs/sprint3/audit.md)](docs/sprint3/audit.md)** — відтворення дефектів, DoD.
-6. **[Дошка задач Спринту 3 (docs/sprint3/task-board.md)](docs/sprint3/task-board.md)** — 25 задач, 5 ролей.
-7. **[Протокол ретроспективи (docs/sprint3/retro-sprint3.md)](docs/sprint3/retro-sprint3.md)**.
-8. **[Сценарій Демо (docs/sprint3/demo-script-sprint3.md)](docs/sprint3/demo-script-sprint3.md)**.
-9. **[Презентація до захисту Спринту 3 (docs/sprint3/EDUPORTAL_Sprint3_Presentation.pptx)](docs/sprint3/EDUPORTAL_Sprint3_Presentation.pptx)**.
+| Метрика | Значення | Пояснення |
+|---|---:|---|
+| **Покриття вимог SRS 1.1 (`C`)** | **85.0%** (`34/40`) | 100% `F`, `GUI`, `BL`; `High`: **95.7%** (`22/23`, не покрито `S-10`) |
+| **Загальний `Pass Rate` (`v2`)** | **84.2%** (`64/76`) | У `v1` було `78.9%` (`60/76`); 2 кейси `TC-16, TC-26` Blocked |
+| **Рівень автоматизації (`A`)** | **61.5%** (`48/78`) | 37 методів JUnit 5 (64 прогони Surefire) + 11 Selenium UI |
+| **Дефекти (`#1–#17`)** | **5 Closed / 12 Open** | Модуль: 4 закрито (`#11,#14,#15,#16`), 2 Reopened (`#12,#13`), **1 Critical регресія (`#17`)** |
+| **Вердикт Go / No-Go** | **NO-GO** | Провалено `К1` (`#17,#5`), `К2 High`, `К3` (`84.2% < 90%`), **`К4 VETO` (`#17`)** |
 
 ---
 
-## 📦 Спринт 2: «Аудит вимог і стратегія тестування» (Архів інкременту)
+## Локальний запуск автотестів
 
-### 📊 Презентація до захисту Спринту 2:
-- **[Презентація PowerPoint (10 хв)](docs/sprint2/EDUPORTAL_Sprint2_Presentation.pptx)** — повний звіт за Спринтом 2 з нотатками доповідачів до кожного слайда.
+```powershell
+# Модульні юніт-тести JUnit 5 (швидкий прогін, 64 Surefire-запуски, виключає UI)
+mvn clean test
 
-### 📌 Основні інженерні артефакти Спринту 2:
-1. **[Реєстр дефектів вимог (docs/sprint2/requirements-defects.xlsx)](docs/sprint2/requirements-defects.xlsx)** — 24 виявлені дефекти (по 4 на кожен із 6 критеріїв якості), розподіл розділів, аркуш «Спірні» та індивідуальні аркуші 5 аудиторів.
-2. **[Виправлена специфікація вимог (docs/sprint2/SRS-1.1.md)](docs/sprint2/SRS-1.1.md)** — оновлена версія вимог із детальним Журналом змін (Change Log) на початку.
-3. **[Вихідна специфікація вимог (docs/sprint2/SRS-1.0.md)](docs/sprint2/SRS-1.0.md)** — первинний документ «для аудиту».
-4. **[План тестування продукту (docs/sprint2/test-plan.md)](docs/sprint2/test-plan.md)** — комплексна стратегія: 7 рівнів піраміди тестування, 16 застосовних типів тестування з Цілями та Описами, обґрунтування 2 незастосовних типів.
-5. **[Таблиця задач спринту (docs/sprint2/tasks.md)](docs/sprint2/tasks.md)** — дошка виконання 21 задачі з перевірками Скрам-майстра.
-6. **[Протокол підсумкової ретроспективи (docs/sprint2/retro-sprint2.md)](docs/sprint2/retro-sprint2.md)** — аналіз у форматі *Start / Stop / Continue*.
-7. **[Повний звіт та навігація Спринту 2 (docs/sprint2/README.md)](docs/sprint2/README.md)**.
-
----
-
-## 📦 Спринт 1: «Продукт і вимоги» (Архів інкременту)
-
-- **[Презентація захисту Спринту 1](docs/sprint1/EDUPORTAL_Sprint1_Presentation.pptx)**
-- **[Характеристика продукту (docs/sprint1/product.md)](docs/sprint1/product.md)**
-- **[Беклог User Stories (docs/sprint1/backlog.md)](docs/sprint1/backlog.md)**
-- **[Таблиця задач та тайм-трекінг (docs/sprint1/tasks.md)](docs/sprint1/tasks.md)**
-- **[Протокол ретроспективи (docs/sprint1/retro.md)](docs/sprint1/retro.md)**
-- **Моделі BPMN 2.0:** [01_testing.bpmn](docs/sprint1/bpmn/01_testing.bpmn) ([SVG](docs/sprint1/bpmn/01_testing.svg)) | [02_course_creation.bpmn](docs/sprint1/bpmn/02_course_creation.bpmn) ([SVG](docs/sprint1/bpmn/02_course_creation.svg))
+# Повний прогін включно з Selenium WebDriver UI (потрібен Chrome + доступ до sandbox.moodledemo.net)
+mvn clean test -DexcludedGroups=none
+```
