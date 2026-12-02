@@ -2,7 +2,7 @@
 
 - **Дата прогону v2:** `2026-12-02`
 - **Стенд Web UI:** `https://sandbox.moodledemo.net` (Moodle Sandbox 5.3; Chrome 131 / Edge / Firefox)
-- **Модуль Java:** `ua.kpi.tzyapz:eduportal:2.0.0` (JDK 17, JUnit 5.11.3, Selenium 4.27.0)
+- **Модуль Java:** `ua.kpi.tzyapz:eduportal:2.0.0` (JDK 17, JUnit 5.10.2, Selenium 4.21.0)
 - **Команда виконання:** Денис Бучинський (SDET: JUnit 5, Selenium UI, `TC-01..TC-15`) та Олександр Панайотов (Test Analyst: `TC-16..TC-30`).
 - **Первинна таблиця з живими формулами:** [regression-log.xlsx](regression-log.xlsx)
 - **Архіви Surefire:** [surefire-v1/](surefire-v1/) (v1: 75 прогонів / 6 failures) та [surefire-v2/](surefire-v2/) (v2: 75 прогонів / 3 failures)

@@ -11,7 +11,7 @@
 |---|---|---|---|
 | **Web UI (Moodle LMS)** | Демо-система LMS «ЕдуПортал» | `https://sandbox.moodledemo.net` (Sandbox 5.3) | `TC-01..30`: **19 Passed, 9 Failed, 2 Blocked** (`#3` закрито, `#1,#2,#4–#10` Open) |
 | **Бізнес-логіка (Java 17)** | Пакет `ua.kpi.tzyapz.eduportal` (`GradeCalculator`, `QuizScorer`, `EnrollmentValidator`) | `ua.kpi.tzyapz:eduportal:2.0.0` (`v2`) | **37 методів (64 прогони):** `34/37 Passed` (`61/64` прогони), `3 Failed` (`#12, #13, #17`) |
-| **UI-автоматизація** | 4 класи Selenium WebDriver (`@Tag("ui")`) + 7 Page Objects | JDK 17, Selenium `4.27.0`, Chrome | **11 / 11 Passed (100%)** |
+| **UI-автоматизація** | 4 класи Selenium WebDriver (`@Tag("ui")`) + 7 Page Objects | JDK 17, Selenium `4.21.0`, Chrome | **11 / 11 Passed (100%)** |
 
 ---
 
